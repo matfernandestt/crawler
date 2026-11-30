@@ -16,7 +16,7 @@ MonoBehaviour:
   damageType: 1
   power: 0
   accuracy: 100
-  cost: 10
+  cost: 15
   priority: 1
   action: {fileID: 11400000, guid: 3b7cb62982627e14f9fe491d9d2a772e, type: 2}
   effectType: 0

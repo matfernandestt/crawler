@@ -550,13 +550,13 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: -0.41933674}
+    m_Value: {x: 1, y: 1, z: 1, w: -0.20160735}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 0.904209, y: 0.9745429, z: 1, w: -0.2383054}
+    m_Value: {x: 0.904209, y: 0.9745429, z: 1, w: -0.2072012}
   highlights:
     m_OverrideState: 1
-    m_Value: {x: 0.6738835, y: 0.7636791, z: 1, w: 0.13239188}
+    m_Value: {x: 0.6738835, y: 0.7636791, z: 1, w: 0.2101524}
   shadowsStart:
     m_OverrideState: 1
     m_Value: 0.65
@@ -565,10 +565,10 @@ MonoBehaviour:
     m_Value: 1.11
   highlightsStart:
     m_OverrideState: 1
-    m_Value: 0.68
+    m_Value: 0.36
   highlightsEnd:
     m_OverrideState: 1
-    m_Value: 0.68
+    m_Value: 0.39
 --- !u!114 &1666464333004379222
 MonoBehaviour:
   m_ObjectHideFlags: 3

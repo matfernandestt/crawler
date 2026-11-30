@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1b0b4489df19654fb9196f19ccaa224, type: 3}
   m_Name: CurseSkillAction
   m_EditorClassIdentifier: Assembly-CSharp::CurseSkillAction
-  defenseReduction: 10
-  specialDefenseReduction: 10
-  evasionReduction: 10
+  defenseReduction: 30
+  specialDefenseReduction: 30
+  evasionReduction: 30

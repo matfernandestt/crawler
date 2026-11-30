@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe23d7bfeadd794498e7ecfcfaa359d, type: 3}
   m_Name: StatBoostSkillAction
   m_EditorClassIdentifier: Assembly-CSharp::StatBoostSkillAction
-  attackBoost: 20
-  specialAttackBoost: 20
-  accuracyBoost: 20
-  defenseBoost: 20
-  specialDefenseBoost: 20
-  evasionBoost: 20
-  speedBoost: 20
+  attackBoost: 30
+  specialAttackBoost: 30
+  accuracyBoost: 30
+  defenseBoost: 30
+  specialDefenseBoost: 30
+  evasionBoost: 30
+  speedBoost: 30
