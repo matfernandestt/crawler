@@ -195,7 +195,7 @@ MonoBehaviour:
     m_Value: 0.624
   response:
     m_OverrideState: 1
-    m_Value: 0.662
+    m_Value: 1
   texture:
     m_OverrideState: 1
     m_Value: {fileID: 0}
@@ -811,10 +811,10 @@ MonoBehaviour:
     m_Value: 17.18
   aperture:
     m_OverrideState: 1
-    m_Value: 21.7
+    m_Value: 27.4
   focalLength:
     m_OverrideState: 1
-    m_Value: 253
+    m_Value: 206
   bladeCount:
     m_OverrideState: 1
     m_Value: 9
@@ -855,7 +855,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0.009
+    m_Value: 0
 --- !u!114 &6940869943325143175
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -912,7 +912,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 0.197
   xMultiplier:
     m_OverrideState: 1
     m_Value: 1
