@@ -19,6 +19,7 @@ public class PlayerInput : MonoBehaviour
         
         _input.Player.Strafe.started += OnStrafeStart;
         _input.Player.Strafe.canceled += OnStrafeCanceled;
+        _input.Player.Interact.started += OnInteract;
         _input.Player.DebugCombat.started += DebugCombat;
     }
 
@@ -40,6 +41,16 @@ public class PlayerInput : MonoBehaviour
     private void OnStrafeCanceled(InputAction.CallbackContext obj)
     {
         Strafing = false;
+    }
+    
+    private void OnInteract(InputAction.CallbackContext obj)
+    {
+        var interactable = _refs.movement.CheckForInteractable();
+        if (interactable != null)
+        {
+            interactable.Interact();
+            Destroy(interactable.gameObject);
+        }
     }
     
     private void DebugCombat(InputAction.CallbackContext obj)

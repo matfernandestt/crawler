@@ -345,17 +345,17 @@ public class CombatManager : MonoBehaviour
         {
             case BattleOutcome.Victory:
                 player.ReplenishHealthAndMana(player.GetData.replenishHealthValue, player.GetData.replenishManaValue);
-                
-                var rewards = new List<ItemData>();
-                rewards.AddRange(_battleContext.Enemy.PossibleDrops);
-                for (var i = 0; i < 10; i++)
+
+                foreach (var pair in _battleContext.Enemy.PossibleDrops)
                 {
-                    rewards.Add(null);
+                    var chance = pair.Value;
+                    var random = Random.Range(0f, 100f);
+                    if (random < chance)
+                    {
+                        var drop = pair.Key;
+                        PlayerInventory.Instance.Inventory.Add(drop);
+                    }
                 }
-                var selectedReward = rewards[Random.Range(0, rewards.Count)];
-                if(selectedReward != null)
-                    PlayerInventory.Instance.Inventory.Add(selectedReward);
-                
                 messages.SetMessage("Enemy defeated!", ExitCombat);
                 break;
             case BattleOutcome.Defeat:

@@ -38,6 +38,6 @@ public static class CombatantFactory
             data.speed,
             data.skills,
             data.immunities,
-            data.possibleDropsOnDefeat);
+            data.possibleDropsOnDefeatByDropRate);
     }
 }

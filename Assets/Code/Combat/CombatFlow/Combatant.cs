@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RotaryHeart.Lib.SerializableDictionary;
 using UnityEngine;
 
 public class Combatant
@@ -58,8 +59,10 @@ public class Combatant
     public int EffectiveAccuracy => Mathf.Clamp(Accuracy + AccuracyModifier, 0, 100);
     
     private readonly HashSet<SkillEffectType> _immunities = new();
+    
+    private Dictionary<SkillEffectType, int> temporaryImmunities = new();
 
-    public ItemData[] PossibleDrops;
+    public SerializableDictionaryBase<ItemData, float> PossibleDrops;
 
     public event Action<Combatant, int> OnTakeDamage;
     public event Action<Combatant, int> OnChangeMana;
@@ -67,7 +70,7 @@ public class Combatant
     public event Action<Combatant> OnFainted;
     public event Action<Combatant> OnStatsLowered;
 
-    public Combatant(Sprite sprite, string name, int maxHealth, int health, int maxMana, int mana, int attack, int defense, int specialAttack, int specialDefense, int evasion, int accuracy, int speed, SkillData[] skills, SkillEffectType[] immunities = null, ItemData[] possibleDrops = null)
+    public Combatant(Sprite sprite, string name, int maxHealth, int health, int maxMana, int mana, int attack, int defense, int specialAttack, int specialDefense, int evasion, int accuracy, int speed, SkillData[] skills, SkillEffectType[] immunities = null, SerializableDictionaryBase<ItemData, float> possibleDrops = null)
     {
         Name = name;
         MaxHealth = maxHealth;
@@ -94,10 +97,17 @@ public class Combatant
         PossibleDrops = possibleDrops;
     }
     
-    public bool IsImmuneTo(SkillEffectType effect)
+    public bool IsImmuneTo(SkillEffectType effectType)
     {
-        return _immunities.Contains(effect);
+        return _immunities.Contains(effectType) ||
+               temporaryImmunities.ContainsKey(effectType);
     }
+    
+    public void AddTemporaryImmunity(SkillEffectType effectType, int turns)
+    {
+        temporaryImmunities[effectType] = turns;
+    }
+    
     
     public bool CanHeal(int amount)
     {
@@ -187,7 +197,7 @@ public class Combatant
         CounterDamageMultiplier = 0f;
     }
     
-    public void ReduceDefenses(int defense, int specialDefense, int evasion)
+    public void ReduceDefenses(int defense, int specialDefense, int evasion, int attack, int specialAttack, int  accuracy)
     {
         if (!IsAlive)
             return;
@@ -195,6 +205,11 @@ public class Combatant
         DefenseModifier -= Mathf.Max(0, defense);
         SpecialDefenseModifier -= Mathf.Max(0, specialDefense);
         EvasionModifier -= Mathf.Max(0, evasion);
+
+        AttackModifier -= Mathf.Max(0, attack);
+        SpecialAttackModifier -= Mathf.Max(0, specialAttack);
+        AccuracyModifier -= Mathf.Max(0, accuracy);
+        
         OnStatsLowered?.Invoke(this);
     }
     
@@ -271,6 +286,19 @@ public class Combatant
             if (ManaRegenTurns == 0)
                 ManaRegenAmount = 0;
         }
+        
+        var expiredImmunities = new List<SkillEffectType>();
+
+        foreach (var immunity in temporaryImmunities)
+        {
+            temporaryImmunities[immunity.Key]--;
+
+            if (temporaryImmunities[immunity.Key] <= 0)
+                expiredImmunities.Add(immunity.Key);
+        }
+
+        foreach (var immunity in expiredImmunities)
+            temporaryImmunities.Remove(immunity);
 
         return (healthRecovered, manaRecovered);
     }

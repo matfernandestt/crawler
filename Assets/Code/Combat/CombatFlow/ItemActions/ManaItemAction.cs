@@ -5,6 +5,7 @@ public class ManaItemAction : BaseItemAction
 {
     [SerializeField] private int totalManaRecovery = 10;
     [SerializeField] private int durationTurns = 3;
+    [SerializeField] private int sleepImmunityTurns = 3;
 
     public override bool CanUse(BattleContext context, Combatant user, Combatant target, ItemData item)
     {
@@ -16,6 +17,7 @@ public class ManaItemAction : BaseItemAction
         if (target == null || !target.IsAlive) return;
         var amountPerTurn = Mathf.CeilToInt((float)totalManaRecovery / durationTurns);
         target.ApplyManaRegen(amountPerTurn, durationTurns);
+        target.AddTemporaryImmunity(SkillEffectType.Sleep, sleepImmunityTurns);
     }
     
     public override void OverworldExecute(ItemData item)

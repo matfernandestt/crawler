@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "StatBoostSkillAction", menuName = "Data/Skill Actions/Stat Boost")]
@@ -16,11 +17,12 @@ public class StatBoostSkillAction : BaseSkillAction
     [Header("Other")]
     [SerializeField] private int speedBoost = 10;
 
-    public override void Execute(BattleContext context, Combatant user, Combatant target, SkillData skill)
+    public override IEnumerator Execute(BattleContext context, Combatant user, Combatant target, SkillData skill)
     {
         if (user == null || !user.IsAlive)
-            return;
+            yield break;
 
+        yield return null;
         user.IncreaseAllStats(attackBoost, defenseBoost, specialAttackBoost, specialDefenseBoost, evasionBoost, accuracyBoost, speedBoost);
     }
 }

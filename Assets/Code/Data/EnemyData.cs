@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using RotaryHeart.Lib.SerializableDictionary;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EnemyData", menuName = "Data/Enemy Data")]
@@ -24,7 +26,7 @@ public class EnemyData : ScriptableObject
     
     public SkillEffectType[] immunities;
     
-    public ItemData[] possibleDropsOnDefeat;
+    public SerializableDictionaryBase<ItemData, float> possibleDropsOnDefeatByDropRate;
 
     [SerializeField, TextArea(15, 20)] private string description;
 }

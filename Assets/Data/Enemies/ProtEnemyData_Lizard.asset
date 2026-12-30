@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ProtEnemyData_Lizard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   icon: {fileID: 21300000, guid: a837efdafe35035499d2b36fd8f9a0d1, type: 3}
+  normalMap: {fileID: 0}
   enemyName: Lizard
   health: 50
   mana: 10
@@ -25,3 +26,33 @@ MonoBehaviour:
   speed: 50
   skills:
   - {fileID: 11400000, guid: 44db763bee556bf42ae9f6a01e8c2ca8, type: 2}
+  immunities: 
+  possibleDropsOnDefeat: []
+  possibleDropsOnDefeatByDropRate:
+    reorderableList:
+      canAdd: 1
+      canRemove: 1
+      draggable: 1
+      expandable: 1
+      multipleSelection: 1
+      isExpanded: 0
+      label:
+        m_Text: Keys
+        m_Image: {fileID: 0}
+        m_Tooltip: 
+        m_TextWithWhitespace: "Keys\u200B"
+      headerHeight: 18
+      footerHeight: 13
+      slideEasing: 0.15
+      verticalSpacing: 2
+      showDefaultBackground: 1
+      elementDisplayType: 0
+      elementNameProperty: 
+      elementNameOverride: 
+      elementIcon: {fileID: 0}
+    reqReferences: {fileID: 11400000, guid: 3d6785e46e940b843aa5fbe4ca729d60, type: 2}
+    isExpanded: 0
+    _keyValues: []
+    _keys: []
+    _values: []
+  description: 

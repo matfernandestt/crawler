@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerReferences _refs;
 
     private bool _isMoving;
+    private bool _frozenMovement;
     
     private void Awake()
     {
@@ -20,10 +21,16 @@ public class PlayerMovement : MonoBehaviour
         transform.rotation = rotation;
     }
 
+    public void FreezeMovement(bool freeze)
+    {
+        _frozenMovement = freeze;
+    }
+
     private void Update()
     {
         if (_isMoving) return;
         if (_refs.input.BlockMovement) return;
+        if (_frozenMovement) return;
         
         if (_refs.input.MovementVector.x >= 1)
         {
@@ -127,7 +134,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private bool CheckForWall(Coordinate direction)
+    public bool CheckForWall(Coordinate direction)
     {
         var dir = transform.forward;
         switch (direction)
@@ -169,5 +176,17 @@ public class PlayerMovement : MonoBehaviour
         }
         Physics.SphereCast(transform.position, 1f, dir, out var hit, 10f, LayerMask.GetMask("Door"));
         return hit.collider != null;
+    }
+    
+    public CursedPotInteractable CheckForInteractable()
+    {
+        var dir = transform.forward;
+        Physics.SphereCast(transform.position, 1f, dir, out var hit, 10f);
+        if(hit.collider != null)
+        {
+            var interactable = hit.collider.gameObject.GetComponent<CursedPotInteractable>();
+            return interactable;
+        }
+        return null;
     }
 }
