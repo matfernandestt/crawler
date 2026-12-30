@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dccadf442c1329247b84ae736220a7d6, type: 3}
   m_Name: ManaItemAction
   m_EditorClassIdentifier: Assembly-CSharp::ManaItemAction
-  totalManaRecovery: 30
+  totalManaRecovery: 20
   durationTurns: 3

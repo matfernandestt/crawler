@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff51fef1449976c478ab6d3416ff501c, type: 3}
   m_Name: HealItemAction
   m_EditorClassIdentifier: Assembly-CSharp::HealItemAction
-  healAmount: 20
+  totalHealing: 20
+  durationTurns: 3

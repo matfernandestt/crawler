@@ -16,11 +16,11 @@ MonoBehaviour:
   playerName: Player
   health: 100
   mana: 200
-  attack: 25
-  defense: 25
-  specialAttack: 50
-  specialDefense: 35
-  evasion: 10
+  attack: 10
+  defense: 10
+  specialAttack: 45
+  specialDefense: 20
+  evasion: 20
   accuracy: 100
   speed: 20
   skills:

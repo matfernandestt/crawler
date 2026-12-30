@@ -16,11 +16,11 @@ MonoBehaviour:
   playerName: Dancer
   health: 100
   mana: 200
-  attack: 15
-  defense: 15
-  specialAttack: 20
-  specialDefense: 20
-  evasion: 15
+  attack: 10
+  defense: 10
+  specialAttack: 15
+  specialDefense: 15
+  evasion: 20
   accuracy: 100
   speed: 20
   skills:

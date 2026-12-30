@@ -1867,7 +1867,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomEncounters
   numberOfStepsBeforeChanceEncounter: 5
-  chanceEncounter: 75
+  chanceEncounter: 10
 --- !u!4 &174602943 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6940544798858269694, guid: 2c324afec8a8d7244935229863e6dab4, type: 3}
@@ -2148,8 +2148,8 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
+  m_Volume: 0.8
+  m_Pitch: 0.51
   Loop: 1
   Mute: 0
   Spatialize: 0
@@ -4123,12 +4123,12 @@ AudioSource:
   m_Resource: {fileID: 8300000, guid: 7d6d2cd3a8358d2419aeb37ff7aa608d, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
-  m_Pitch: 0.01
+  m_Pitch: 0.12
   Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 155
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -4214,12 +4214,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 526689078}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.31491, y: -1, z: 12.70291}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.31491, y: -2, z: 12.70291}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1557528443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &537333181
 GameObject:
@@ -8543,7 +8543,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 801590481}
   m_HandleRect: {fileID: 801590480}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -12119,7 +12119,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1831007615}
   m_HandleRect: {fileID: 1831007614}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -12197,6 +12197,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 526689080}
   - {fileID: 51671536}
   - {fileID: 330585546}
   - {fileID: 967989430}
@@ -17797,4 +17798,3 @@ SceneRoots:
   - {fileID: 1235390521}
   - {fileID: 452892044}
   - {fileID: 1805098570}
-  - {fileID: 526689080}
