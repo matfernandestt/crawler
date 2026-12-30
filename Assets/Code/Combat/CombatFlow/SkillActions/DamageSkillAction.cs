@@ -1,15 +1,16 @@
+using System.Collections;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "DamageSkillAction", menuName = "Data/Skill Actions/Damage")]
 public class DamageSkillAction : BaseSkillAction
 {
-    public override void Execute(BattleContext context, Combatant user, Combatant target, SkillData skill)
+    public override IEnumerator Execute(BattleContext context, Combatant user, Combatant target, SkillData skill)
     {
         if (user == null || !user.IsAlive)
-            return;
+            yield break;
 
         if (target == null || !target.IsAlive)
-            return;
+            yield break;
 
         int attack;
         int defense;
@@ -25,7 +26,7 @@ public class DamageSkillAction : BaseSkillAction
                 defense = target.EffectiveSpecialDefense;
                 break;
             default:
-                return;
+                yield break;
         }
 
         var damage = Mathf.RoundToInt(skill.power * ((float)attack / Mathf.Max(1, defense)));
@@ -43,5 +44,7 @@ public class DamageSkillAction : BaseSkillAction
             user.TakeDamage(counterDamage);
             target.ClearCounter();
         }
+        
+        yield return null;
     }
 }

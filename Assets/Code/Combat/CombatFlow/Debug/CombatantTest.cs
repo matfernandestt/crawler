@@ -20,7 +20,7 @@ public class CombatantTest : MonoBehaviour
 
         Debug.Log($"{player.Name} uses {testSkill.skillName}!");
 
-        resolver.Resolve(action, battle);
+        //resolver.Resolve(action, battle);
 
         Debug.Log($"{enemy.Name} now has {enemy.CurrentHealth} HP");
     }

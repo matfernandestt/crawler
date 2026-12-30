@@ -21,12 +21,14 @@ public class RandomEncounters : MonoBehaviour
     {
         var combatManager = CombatManager.Instance;
         if (combatManager.InCombat) return;
+
+        var hasWallUpAhead = PlayerReferences.Instance.movement.CheckForWall(Coordinate.North);
         
         _currentSteps++;
         if (_currentSteps >= numberOfStepsBeforeChanceEncounter)
         {
             var chance = Random.Range(0, 100);
-            if (chance < chanceEncounter)
+            if (chance < chanceEncounter && !hasWallUpAhead)
             {
                 _currentSteps = 0;
                 combatManager.EnterCombat();

@@ -107,7 +107,8 @@ public class BattleController
 
             yield return _presentAction(playerAction);
 
-            _actionResolver.Resolve(playerAction, Context);
+            var result = new BattleActionResultData();
+            yield return _actionResolver.Resolve(playerAction, Context, result);
 
             OnActionResolved?.Invoke(playerAction);
 
@@ -159,7 +160,11 @@ public class BattleController
             if (Context.IsFinished)
                 break;
 
-            var result = _actionResolver.Resolve(action, Context);
+            var resolution = new BattleActionResultData();
+
+            yield return _actionResolver.Resolve(action, Context, resolution);
+
+            var result = resolution.Result;
 
             if (result == BattleActionResult.Missed)
             {
