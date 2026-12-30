@@ -4,18 +4,20 @@ using UnityEngine.InputSystem;
 public class CursorLight : MonoBehaviour
 {
     [SerializeField] private Camera mainCamera;
+    [SerializeField] private float forwardOffset = 1.5f;
+    [SerializeField] private float cameraForwardOffset = 0.2f;
 
-    private void Update()
+    private void LateUpdate()
     {
         if (Mouse.current == null)
             return;
 
+        Transform player = PlayerReferences.Instance.transform;
+
         Vector2 mousePosition = Mouse.current.position.ReadValue();
 
-        Vector3 referencePosition = PlayerReferences.Instance.transform.position;
-
         float distanceFromCamera = Vector3.Dot(
-            referencePosition - mainCamera.transform.position,
+            player.position - mainCamera.transform.position,
             mainCamera.transform.forward
         );
 
@@ -27,10 +29,29 @@ public class CursorLight : MonoBehaviour
 
         Vector3 worldPosition = mainCamera.ScreenToWorldPoint(screenPosition);
 
-        transform.position = new Vector3(
-            worldPosition.x,
-            worldPosition.y,
-            transform.position.z
+        Vector3 mouseOffset = worldPosition - player.position;
+
+        mouseOffset = Vector3.ProjectOnPlane(
+            mouseOffset,
+            mainCamera.transform.forward
+        );
+
+        Vector3 playerForward = Vector3.ProjectOnPlane(
+            player.forward,
+            mainCamera.transform.forward
+        ).normalized;
+
+        Vector3 finalPosition =
+            player.position +
+            mouseOffset +
+            playerForward * forwardOffset +
+            mainCamera.transform.forward * cameraForwardOffset;
+
+        transform.position = finalPosition;
+
+        transform.rotation = Quaternion.LookRotation(
+            -mainCamera.transform.forward,
+            mainCamera.transform.up
         );
     }
 }
