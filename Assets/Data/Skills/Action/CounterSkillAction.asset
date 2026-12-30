@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c20abf9fb4efeb84791ae07a89249c48, type: 3}
   m_Name: CounterSkillAction
   m_EditorClassIdentifier: Assembly-CSharp::CounterSkillAction
-  counterDamage: 10
+  damageMultiplier: 1.2
