@@ -2790,7 +2790,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.51, z: -4.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1957335331}
   m_Father: {fileID: 1557528443}
   m_LocalEulerAnglesHint: {x: -2.549, y: 0, z: 0}
 --- !u!114 &330585547
@@ -13669,7 +13670,6 @@ Transform:
   - {fileID: 51671536}
   - {fileID: 330585546}
   - {fileID: 967989430}
-  - {fileID: 1957335331}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1557528444
@@ -17880,6 +17880,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CursorLight
   mainCamera: {fileID: 330585545}
+  forwardOffset: 0
+  cameraForwardOffset: 5
 --- !u!4 &1957335331
 Transform:
   m_ObjectHideFlags: 0
@@ -17888,13 +17890,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1957335329}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 4.701}
+  m_LocalRotation: {x: 0.022242928, y: -0, z: -0, w: 0.99975264}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1538493469}
-  m_Father: {fileID: 1557528443}
+  m_Father: {fileID: 330585546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1975248413
 GameObject:
